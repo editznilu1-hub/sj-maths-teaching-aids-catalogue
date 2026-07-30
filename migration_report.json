@@ -1,0 +1,126 @@
+{
+  "migratedProducts": [
+    {
+      "id": "SJ-001",
+      "file": "Graph-Board-1.jpg",
+      "dataUrlLength": 247415
+    },
+    {
+      "id": "SJ-002",
+      "file": "Graph-Board-2.jpg",
+      "dataUrlLength": 233367
+    },
+    {
+      "id": "SJ-003",
+      "file": "Product-01.jpg",
+      "dataUrlLength": 333159
+    },
+    {
+      "id": "SJ-004",
+      "file": "Product-02.jpg",
+      "dataUrlLength": 323367
+    },
+    {
+      "id": "SJ-005",
+      "file": "Product-03.jpg",
+      "dataUrlLength": 260995
+    },
+    {
+      "id": "SJ-006",
+      "file": "Product-04.jpg",
+      "dataUrlLength": 305199
+    },
+    {
+      "id": "SJ-007",
+      "file": "Product-05.jpg",
+      "dataUrlLength": 361131
+    },
+    {
+      "id": "SJ-008",
+      "file": "Product-06.jpg",
+      "dataUrlLength": 319983
+    },
+    {
+      "id": "SJ-009",
+      "file": "Product-07.jpg",
+      "dataUrlLength": 313671
+    },
+    {
+      "id": "SJ-010",
+      "file": "Product-08.jpg",
+      "dataUrlLength": 339811
+    },
+    {
+      "id": "SJ-011",
+      "file": "Product-09.jpg",
+      "dataUrlLength": 343567
+    },
+    {
+      "id": "SJ-012",
+      "file": "Product-10.jpg",
+      "dataUrlLength": 290107
+    },
+    {
+      "id": "SJ-013",
+      "file": "Product-11.jpg",
+      "dataUrlLength": 225295
+    },
+    {
+      "id": "SJ-014",
+      "file": "Product-12.jpg",
+      "dataUrlLength": 181351
+    },
+    {
+      "id": "SJ-015",
+      "file": "Product-13.jpg",
+      "dataUrlLength": 258667
+    },
+    {
+      "id": "SJ-016",
+      "file": "Product-14.jpg",
+      "dataUrlLength": 215427
+    },
+    {
+      "id": "SJ-017",
+      "file": "Product-15.jpg",
+      "dataUrlLength": 215547
+    },
+    {
+      "id": "SJ-018",
+      "file": "Product-16.jpg",
+      "dataUrlLength": 297243
+    },
+    {
+      "id": "SJ-019",
+      "file": "Product-17.jpg",
+      "dataUrlLength": 295283
+    }
+  ],
+  "updatedDocs": [
+    "products/SJ-001",
+    "products/SJ-002",
+    "products/SJ-003",
+    "products/SJ-004",
+    "products/SJ-005",
+    "products/SJ-006",
+    "products/SJ-007",
+    "products/SJ-008",
+    "products/SJ-009",
+    "products/SJ-010",
+    "products/SJ-011",
+    "products/SJ-012",
+    "products/SJ-013",
+    "products/SJ-014",
+    "products/SJ-015",
+    "products/SJ-016",
+    "products/SJ-017",
+    "products/SJ-018",
+    "products/SJ-019",
+    "announcements/anc-01",
+    "announcements/anc-02",
+    "announcements/anc-03",
+    "announcements/anc-04",
+    "banners/banner-01"
+  ],
+  "missingImages": []
+}
