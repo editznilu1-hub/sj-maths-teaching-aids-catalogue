@@ -45,8 +45,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-003',
     name: 'Wooden Regular Hexagon Board (ஒழுங்கான அறுகோணி)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-01.jpg',
     featured: true,
@@ -63,8 +63,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-004',
     name: 'Bilateral Symmetric Shapes Board (இருபுடைச்சமச்சீரான வடிவங்கள்)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-02.jpg',
     featured: true,
@@ -81,8 +81,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-005',
     name: 'Quadrilaterals Geometry Board (நாற்பக்கல்கள்)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-03.jpg',
     featured: false,
@@ -99,8 +99,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-006',
     name: 'Sets & Venn Diagrams Board (தொடைகள்)',
     category: 'Educational Mathematics Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-04.jpg',
     featured: false,
@@ -117,8 +117,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-007',
     name: 'Parallel Lines & Transversal Angles Board (சமாந்தர கோடுகள்)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-05.jpg',
     featured: false,
@@ -135,8 +135,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-008',
     name: 'Radial Symmetric Shapes Board (ஆரைச்சமச்சீரான வடிவங்கள்)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-06.jpg',
     featured: true,
@@ -153,8 +153,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-009',
     name: 'Regular Pentagon Geometry Board (ஒழுங்கான ஐங்கோணி)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-07.jpg',
     featured: true,
@@ -171,8 +171,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-010',
     name: 'Angles in Circle Segment Board (வட்டத்துண்டக் கோணங்கள்)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-08.jpg',
     featured: false,
@@ -189,8 +189,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-011',
     name: 'Exterior Angles of a Quadrilateral Board (நாற்பக்கலின் புறக்கோணங்கள்)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-09.jpg',
     featured: false,
@@ -207,8 +207,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-012',
     name: 'Triangle Congruence AAS Theorem Board (முக்கோணியின் ஒருங்கிசைவு - கோ.கோ.ப)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-10.jpg',
     featured: true,
@@ -225,8 +225,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-013',
     name: 'Circle Sector Geometry Board (ஆரைச்சிறை)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-11.jpg',
     featured: true,
@@ -243,8 +243,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-014',
     name: 'Parallelogram Diagonals & Triangles Board (இணைகரம்)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-12.jpg',
     featured: false,
@@ -261,8 +261,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-015',
     name: 'Straight Line Supplementary Angles Board (நேர் கோணம் = இரு மிகை நிரப்பு கோணங்கள்)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-13.jpg',
     featured: false,
@@ -279,8 +279,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-016',
     name: 'Sum of Interior Angles of a Pentagon Board (ஐங்கோணியின் அகக்கோணங்களின் கூட்டுத்தொகை)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-14.jpg',
     featured: true,
@@ -297,8 +297,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-017',
     name: 'Sum of Interior Angles of a Hexagon Board (அறுகோணியின் அகக் கோணங்களின் கூட்டுத்தொகை)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-15.jpg',
     featured: true,
@@ -315,8 +315,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-018',
     name: 'Similar Triangles Geometry Board (இயல்பொத்த முக்கோணி)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-16.jpg',
     featured: false,
@@ -333,8 +333,8 @@ const FIRESTORE_INITIAL_PRODUCTS = [
     productCode: 'SJ-019',
     name: 'Classification of Triangles Board (கோணத்தின் அடிப்படையில் முக்கோணிகள்)',
     category: 'Educational Geometry Boards',
-    price: 1500,
-    priceFormatted: 'LKR 1,500',
+    price: 1600,
+    priceFormatted: 'LKR 1,600',
     stockStatus: 'In Stock',
     image: 'images/Product-17.jpg',
     featured: false,
@@ -471,16 +471,7 @@ class FirestoreProductStore {
       } else {
         const productsList = [];
         snapshot.forEach(doc => {
-          const data = doc.data();
-          const match = data.productCode?.match(/^SJ-(\d+)$/i);
-          if (match) {
-            const num = parseInt(match[1], 10);
-            if (num >= 16 && num <= 48) {
-              this.db.collection('products').doc(doc.id).delete();
-              return;
-            }
-          }
-          productsList.push(data);
+          productsList.push(doc.data());
         });
 
         const map = new Map();
@@ -632,7 +623,7 @@ class FirestoreProductStore {
     const products = this.getAllProducts();
     const nextIndex = products.length + 1;
     const autoCode = `SJ-${String(nextIndex).padStart(3, '0')}`;
-    const numPrice = Number(newProduct.price) || 1500;
+    const numPrice = Number(newProduct.price) || 1600;
 
     const itemToSave = {
       id: newProduct.productCode || autoCode,

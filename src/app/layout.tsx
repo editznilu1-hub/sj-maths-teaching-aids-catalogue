@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'SJ Science & Maths Institution | Tuition Classes & Educational Teaching Aids Store',
   description: 'SJ Science & Maths Institution - Premier Mathematics & Science Tuition Center and Manufacturer of LED Function Graph Boards, Wooden Geometry Kits & Educational Aids. Contact: 078 9095038.',

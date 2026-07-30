@@ -88,7 +88,7 @@ export default function AdminProductsPage() {
   const handleAddProduct = async (prodData: Omit<Product, 'id' | 'priceFormatted'>): Promise<boolean> => {
     const autoCode = generateProductCode(products);
     const orderNum = getNextProductOrder(products);
-    const numPrice = Number(prodData.price) || 1500;
+    const numPrice = Number(prodData.price) || 1600;
     const newProd: Product = {
       ...prodData,
       id: prodData.productCode || autoCode,

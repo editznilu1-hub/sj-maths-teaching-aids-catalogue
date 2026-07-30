@@ -51,7 +51,7 @@ export const CategoriesSection: React.FC<CategoriesSectionProps> = ({ onSelectCa
             </div>
             <h3>Educational Geometry Boards</h3>
             <p>
-              Solid wooden teaching kits featuring regular hexagons, bilateral symmetric shapes, quadrilaterals, and transversal angle sectors. <strong>Price: LKR 1,500</strong>
+              Solid wooden teaching kits featuring regular hexagons, bilateral symmetric shapes, quadrilaterals, and transversal angle sectors. <strong>Price: LKR 1,600</strong>
             </p>
           </div>
         </div>

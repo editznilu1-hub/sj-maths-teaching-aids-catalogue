@@ -703,8 +703,8 @@ export const Modals: React.FC<ModalsProps> = ({
                   onChange={e => setEditingProduct({ ...editingProduct, category: e.target.value })}
                 >
                   <option value="Graph Boards">Graph Boards (LKR 5,000)</option>
-                  <option value="Educational Geometry Boards">Educational Geometry Boards (LKR 1,500)</option>
-                  <option value="Educational Mathematics Boards">Educational Mathematics Boards (LKR 1,500)</option>
+                  <option value="Educational Geometry Boards">Educational Geometry Boards (LKR 1,600)</option>
+                  <option value="Educational Mathematics Boards">Educational Mathematics Boards (LKR 1,600)</option>
                   <option value="Science Teaching Aids">Science Teaching Aids</option>
                 </select>
               </div>
@@ -1280,8 +1280,8 @@ export const Modals: React.FC<ModalsProps> = ({
                       onChange={e => setNewItemCategory(e.target.value)}
                     >
                       <option value="Graph Boards">Graph Boards (LKR 5,000)</option>
-                      <option value="Educational Geometry Boards">Educational Geometry Boards (LKR 1,500)</option>
-                      <option value="Educational Mathematics Boards">Educational Mathematics Boards (LKR 1,500)</option>
+                      <option value="Educational Geometry Boards">Educational Geometry Boards (LKR 1,600)</option>
+                      <option value="Educational Mathematics Boards">Educational Mathematics Boards (LKR 1,600)</option>
                       <option value="Science Teaching Aids">Science Teaching Aids</option>
                     </select>
                   </div>
@@ -1290,7 +1290,7 @@ export const Modals: React.FC<ModalsProps> = ({
                     <input
                       type="number"
                       className="form-control"
-                      placeholder="1500"
+                      placeholder="1600"
                       value={newItemPrice}
                       onChange={e => setNewItemPrice(e.target.value)}
                       required
