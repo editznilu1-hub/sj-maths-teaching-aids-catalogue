@@ -35,6 +35,7 @@ export interface Product {
   learningPurpose?: string;
   order?: number;
   productNumber?: number;
+  orderIndex?: number;
 }
 
 export interface Announcement {
@@ -483,6 +484,33 @@ function safeSetLocalStorage(key: string, data: any): void {
   }
 }
 
+export function sortProducts(products: Product[]): Product[] {
+  return [...products].sort((a, b) => {
+    const hasOrderIndexA = typeof a.orderIndex === 'number' && !isNaN(a.orderIndex);
+    const hasOrderIndexB = typeof b.orderIndex === 'number' && !isNaN(b.orderIndex);
+
+    const valA = hasOrderIndexA
+      ? a.orderIndex!
+      : (typeof a.order === 'number' && a.order > 0 ? a.order :
+         typeof a.productNumber === 'number' && a.productNumber > 0 ? a.productNumber :
+         parseInt((a.productCode || '').replace(/\D/g, ''), 10) || 0);
+
+    const valB = hasOrderIndexB
+      ? b.orderIndex!
+      : (typeof b.order === 'number' && b.order > 0 ? b.order :
+         typeof b.productNumber === 'number' && b.productNumber > 0 ? b.productNumber :
+         parseInt((b.productCode || '').replace(/\D/g, ''), 10) || 0);
+
+    if (valA !== valB) {
+      return valA - valB;
+    }
+    if (hasOrderIndexA !== hasOrderIndexB) {
+      return hasOrderIndexA ? -1 : 1;
+    }
+    return (a.name || '').localeCompare(b.name || '');
+  });
+}
+
 export function getStoredProducts(): Product[] {
   if (typeof window === 'undefined') return INITIAL_PRODUCTS;
   try {
@@ -491,7 +519,7 @@ export function getStoredProducts(): Product[] {
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return INITIAL_PRODUCTS;
     const validList = parsed.filter((p): p is Product => Boolean(p && typeof p === 'object' && (p.id || p.productCode)));
-    return validList.length > 0 ? validList : INITIAL_PRODUCTS;
+    return validList.length > 0 ? sortProducts(validList) : INITIAL_PRODUCTS;
   } catch (e) {
     return INITIAL_PRODUCTS;
   }
@@ -499,6 +527,13 @@ export function getStoredProducts(): Product[] {
 
 export function saveProducts(products: Product[]): void {
   safeSetLocalStorage(PRODUCTS_KEY, products);
+}
+
+export const ADMIN_EMAIL = 'SJscienceandmathsinstitution@gmail.com';
+
+export function isAdminEmail(email: string | null | undefined): boolean {
+  if (!email) return false;
+  return email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
 }
 
 export function formatAuthErrorMessage(error: any): string {
@@ -540,9 +575,10 @@ export async function loginAdminUser(email: string, pass: string): Promise<User>
     throw new Error('Please enter your password.');
   }
 
+  let user: User | null = null;
   try {
     const credential = await signInWithEmailAndPassword(auth, cleanEmail, pass);
-    return credential.user;
+    user = credential.user;
   } catch (error: any) {
     if (
       (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') &&
@@ -550,13 +586,21 @@ export async function loginAdminUser(email: string, pass: string): Promise<User>
     ) {
       try {
         const newCredential = await createUserWithEmailAndPassword(auth, cleanEmail, pass);
-        return newCredential.user;
+        user = newCredential.user;
       } catch (createErr: any) {
         throw new Error(formatAuthErrorMessage(createErr));
       }
+    } else {
+      throw new Error(formatAuthErrorMessage(error));
     }
-    throw new Error(formatAuthErrorMessage(error));
   }
+
+  if (!user || !isAdminEmail(user.email)) {
+    await signOut(auth);
+    throw new Error('Unauthorized Access: Only SJscienceandmathsinstitution@gmail.com is authorized for Admin Panel access.');
+  }
+
+  return user;
 }
 
 export async function logoutAdminUser(): Promise<void> {
@@ -569,8 +613,9 @@ export async function changeAdminPassword(currentPass: string, newPass: string):
     throw new Error('No authenticated admin session found. Please log in.');
   }
   const user = auth.currentUser;
-  if (!user.email) {
-    throw new Error('Authenticated user email is missing.');
+  if (!user.email || !isAdminEmail(user.email)) {
+    await signOut(auth);
+    throw new Error('Unauthorized Access: You must be logged in as SJscienceandmathsinstitution@gmail.com.');
   }
 
   // 1. Re-authenticate
@@ -598,6 +643,9 @@ export async function sendAdminPasswordResetEmail(email: string): Promise<void> 
   if (!cleanEmail) {
     throw new Error('Please enter your admin email address.');
   }
+  if (!isAdminEmail(cleanEmail)) {
+    throw new Error('Unauthorized Access: Password reset is only available for SJscienceandmathsinstitution@gmail.com.');
+  }
   try {
     await sendPasswordResetEmail(auth, cleanEmail);
   } catch (err: any) {
@@ -607,15 +655,22 @@ export async function sendAdminPasswordResetEmail(email: string): Promise<void> 
 
 export function subscribeAuthState(callback: (user: User | null) => void): () => void {
   if (!auth) return () => {};
-  return onAuthStateChanged(auth, callback);
+  return onAuthStateChanged(auth, (user) => {
+    if (user && !isAdminEmail(user.email)) {
+      signOut(auth).catch(() => {});
+      callback(null);
+    } else {
+      callback(user);
+    }
+  });
 }
 
 export async function saveProductToFirestore(product: Product): Promise<void> {
   if (!db) {
     throw new Error('Firestore DB instance is not initialized.');
   }
-  if (!auth || !auth.currentUser) {
-    throw new Error('Unauthorized: You must be logged in as an authenticated Admin to save products.');
+  if (!auth || !auth.currentUser || !isAdminEmail(auth.currentUser.email)) {
+    throw new Error('Unauthorized Access: You must be logged in as SJscienceandmathsinstitution@gmail.com to save products.');
   }
   const docId = product.id || product.productCode;
   await setDoc(doc(db, 'products', docId), product, { merge: true });
@@ -625,8 +680,8 @@ export async function deleteProductFromFirestore(productCodeOrId: string): Promi
   if (!db) {
     throw new Error('Firestore DB instance is not initialized.');
   }
-  if (!auth || !auth.currentUser) {
-    throw new Error('Unauthorized: You must be logged in as an authenticated Admin to delete products.');
+  if (!auth || !auth.currentUser || !isAdminEmail(auth.currentUser.email)) {
+    throw new Error('Unauthorized Access: You must be logged in as SJscienceandmathsinstitution@gmail.com to delete products.');
   }
   await deleteDoc(doc(db, 'products', productCodeOrId));
 }
@@ -654,8 +709,8 @@ export async function saveAnnouncementToFirestore(announcement: Announcement): P
   if (!db) {
     throw new Error('Firestore DB instance is not initialized.');
   }
-  if (!auth || !auth.currentUser) {
-    throw new Error('Unauthorized: You must be logged in as an authenticated Admin to save announcements.');
+  if (!auth || !auth.currentUser || !isAdminEmail(auth.currentUser.email)) {
+    throw new Error('Unauthorized Access: You must be logged in as SJscienceandmathsinstitution@gmail.com to save announcements.');
   }
   await setDoc(doc(db, 'announcements', announcement.id), announcement, { merge: true });
 }
@@ -664,8 +719,8 @@ export async function deleteAnnouncementFromFirestore(id: string): Promise<void>
   if (!db) {
     throw new Error('Firestore DB instance is not initialized.');
   }
-  if (!auth || !auth.currentUser) {
-    throw new Error('Unauthorized: You must be logged in as an authenticated Admin to delete announcements.');
+  if (!auth || !auth.currentUser || !isAdminEmail(auth.currentUser.email)) {
+    throw new Error('Unauthorized Access: You must be logged in as SJscienceandmathsinstitution@gmail.com to delete announcements.');
   }
   await deleteDoc(doc(db, 'announcements', id));
 }
@@ -808,6 +863,7 @@ export function subscribeFirestoreProducts(callback: (products: Product[]) => vo
           targetLevel: rawData.targetLevel || '',
           features: Array.isArray(rawData.features) ? rawData.features : [],
           learningPurpose: rawData.learningPurpose || '',
+          orderIndex: rawData.orderIndex !== undefined && rawData.orderIndex !== null && !isNaN(Number(rawData.orderIndex)) ? Number(rawData.orderIndex) : undefined,
         };
         list.push(prod);
       });
@@ -818,19 +874,7 @@ export function subscribeFirestoreProducts(callback: (products: Product[]) => vo
         const key = p.productCode || p.id;
         if (key) map.set(key, p);
       });
-      const cleaned = Array.from(map.values());
-
-      // Sort products strictly in ascending numerical order (Product 1, Product 2, Product 3...)
-      cleaned.sort((a, b) => {
-        const orderA = typeof a.order === 'number' && a.order > 0 ? a.order :
-                       typeof a.productNumber === 'number' && a.productNumber > 0 ? a.productNumber :
-                       parseInt((a.productCode || '').replace(/\D/g, ''), 10) || 0;
-        const orderB = typeof b.order === 'number' && b.order > 0 ? b.order :
-                       typeof b.productNumber === 'number' && b.productNumber > 0 ? b.productNumber :
-                       parseInt((b.productCode || '').replace(/\D/g, ''), 10) || 0;
-        if (orderA !== orderB) return orderA - orderB;
-        return (a.name || '').localeCompare(b.name || '');
-      });
+      const cleaned = sortProducts(Array.from(map.values()));
 
       safeSetLocalStorage(PRODUCTS_KEY, cleaned);
       callback(cleaned);

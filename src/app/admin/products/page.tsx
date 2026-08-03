@@ -12,6 +12,8 @@ import {
   getNextProductOrder,
   saveProducts,
   subscribeAuthState,
+  sortProducts,
+  isAdminEmail,
 } from '@/lib/store';
 import { useRouter } from 'next/navigation';
 import { User } from 'firebase/auth';
@@ -25,9 +27,13 @@ export default function AdminProductsPage() {
   useEffect(() => {
     setProducts(getStoredProducts());
     const unsubAuth = subscribeAuthState((user) => {
-      setCurrentUser(user);
       setAuthLoading(false);
-      if (!user) router.push('/admin/login');
+      if (user && isAdminEmail(user.email)) {
+        setCurrentUser(user);
+      } else {
+        setCurrentUser(null);
+        router.push('/admin/login');
+      }
     });
     const unsubProducts = subscribeFirestoreProducts((live) => setProducts(live));
     return () => {
@@ -70,8 +76,9 @@ export default function AdminProductsPage() {
     });
     if (updatedItem) {
       await saveProductToFirestore(updatedItem);
-      setProducts(updated);
-      saveProducts(updated);
+      const sorted = sortProducts(updated);
+      setProducts(sorted);
+      saveProducts(sorted);
       return true;
     }
     return false;
@@ -80,8 +87,9 @@ export default function AdminProductsPage() {
   const handleDeleteProduct = async (code: string): Promise<boolean> => {
     await deleteProductFromFirestore(code);
     const updated = products.filter((p) => p.productCode !== code && p.id !== code);
-    setProducts(updated);
-    saveProducts(updated);
+    const sorted = sortProducts(updated);
+    setProducts(sorted);
+    saveProducts(sorted);
     return true;
   };
 

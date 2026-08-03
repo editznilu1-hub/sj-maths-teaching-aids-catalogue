@@ -10,6 +10,7 @@ import {
   deleteAnnouncementFromFirestore,
   saveAnnouncements,
   subscribeAuthState,
+  isAdminEmail,
 } from '@/lib/store';
 import { useRouter } from 'next/navigation';
 import { User } from 'firebase/auth';
@@ -23,9 +24,13 @@ export default function AdminAnnouncementsPage() {
   useEffect(() => {
     setAnnouncements(getStoredAnnouncements());
     const unsubAuth = subscribeAuthState((user) => {
-      setCurrentUser(user);
       setAuthLoading(false);
-      if (!user) router.push('/admin/login');
+      if (user && isAdminEmail(user.email)) {
+        setCurrentUser(user);
+      } else {
+        setCurrentUser(null);
+        router.push('/admin/login');
+      }
     });
     const unsubAnnouncements = subscribeFirestoreAnnouncements((live) => setAnnouncements(live));
     return () => {

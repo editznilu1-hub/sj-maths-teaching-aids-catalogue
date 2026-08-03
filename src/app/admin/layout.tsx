@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import '@/app/globals.css';
-import { subscribeAuthState, logoutAdminUser } from '@/lib/store';
+import { subscribeAuthState, logoutAdminUser, isAdminEmail } from '@/lib/store';
 import { useRouter, usePathname } from 'next/navigation';
 import { User } from 'firebase/auth';
 
@@ -18,10 +18,17 @@ export default function AdminLayout({
 
   useEffect(() => {
     const unsub = subscribeAuthState((user) => {
-      setCurrentUser(user);
+      if (user && isAdminEmail(user.email)) {
+        setCurrentUser(user);
+      } else {
+        setCurrentUser(null);
+        if (pathname !== '/admin/login') {
+          router.push('/admin/login');
+        }
+      }
     });
     return () => unsub();
-  }, []);
+  }, [pathname, router]);
 
   useEffect(() => {
     if (isMobileMenuOpen) {

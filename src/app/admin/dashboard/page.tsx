@@ -28,6 +28,7 @@ import {
   deleteAnnouncementFromFirestore,
   saveAnnouncements,
   saveBanners,
+  isAdminEmail,
 } from '@/lib/store';
 import { User } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
@@ -48,9 +49,11 @@ export default function AdminDashboardPage() {
     setAdminConfig(getAdminConfig());
 
     const unsubAuth = subscribeAuthState((user) => {
-      setCurrentUser(user);
       setAuthLoading(false);
-      if (!user) {
+      if (user && isAdminEmail(user.email)) {
+        setCurrentUser(user);
+      } else {
+        setCurrentUser(null);
         router.push('/admin/login');
       }
     });

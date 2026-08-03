@@ -131,6 +131,7 @@ export const Modals: React.FC<ModalsProps> = ({
   const [newItemBestSeller, setNewItemBestSeller] = useState(false);
   const [newItemDesc, setNewItemDesc] = useState('');
   const [newItemPurpose, setNewItemPurpose] = useState('');
+  const [newItemOrderIndex, setNewItemOrderIndex] = useState('');
 
   // New Announcement Form state
   const [newAncTitle, setNewAncTitle] = useState('');
@@ -248,6 +249,7 @@ export const Modals: React.FC<ModalsProps> = ({
       newArrival: true,
       description: newItemDesc,
       learningPurpose: newItemPurpose,
+      orderIndex: newItemOrderIndex !== '' ? Number(newItemOrderIndex) : undefined,
     };
 
     const valErr = validateProduct(payload);
@@ -266,6 +268,7 @@ export const Modals: React.FC<ModalsProps> = ({
       setNewItemPrice('');
       setNewItemDesc('');
       setNewItemPurpose('');
+      setNewItemOrderIndex('');
       setAdminTab('productsTable');
     } catch (err: any) {
       const errMsg = err?.message || 'Failed to save product to Firestore.';
@@ -301,6 +304,7 @@ export const Modals: React.FC<ModalsProps> = ({
         image: editingProduct.image,
         featured: editingProduct.featured,
         bestSeller: editingProduct.bestSeller,
+        orderIndex: editingProduct.orderIndex !== undefined && editingProduct.orderIndex !== null ? Number(editingProduct.orderIndex) : undefined,
       });
       setFeedbackMsg({ type: 'success', text: 'Product changes saved to Firestore successfully!' });
       alert('Product changes saved to Firestore successfully!');
@@ -827,6 +831,16 @@ export const Modals: React.FC<ModalsProps> = ({
                   onChange={e => setEditingProduct({ ...editingProduct, learningPurpose: e.target.value })}
                 ></textarea>
               </div>
+              <div className="form-group">
+                <label>Order Index</label>
+                <input
+                  type="number"
+                  className="form-control"
+                  placeholder="e.g. 1"
+                  value={editingProduct.orderIndex !== undefined && editingProduct.orderIndex !== null ? editingProduct.orderIndex : ''}
+                  onChange={e => setEditingProduct({ ...editingProduct, orderIndex: e.target.value === '' ? undefined : Number(e.target.value) })}
+                />
+              </div>
               <div style={{ display: 'flex', gap: '12px' }}>
                 <button type="submit" className="btn btn-primary full-width" disabled={isSaving}>
                   <i className={`fa-solid ${isSaving ? 'fa-spinner fa-spin' : 'fa-floppy-disk'}`}></i>{' '}
@@ -1084,6 +1098,7 @@ export const Modals: React.FC<ModalsProps> = ({
                       <th>Image</th>
                       <th>Code</th>
                       <th>Product Name</th>
+                      <th>Order</th>
                       <th>Price (LKR)</th>
                       <th>Stock Status</th>
                       <th>Labels</th>
@@ -1105,6 +1120,7 @@ export const Modals: React.FC<ModalsProps> = ({
                           <strong>{p.name}</strong><br />
                           <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{p.category}</span>
                         </td>
+                        <td><strong>#{p.orderIndex !== undefined && p.orderIndex !== null ? p.orderIndex : (p.order || p.productNumber || '-')}</strong></td>
                         <td>
                           <span style={{ color: 'var(--brand-gold)', fontWeight: 700 }}>
                             {p.priceFormatted || `LKR ${p.price?.toLocaleString()}`}
@@ -1409,6 +1425,16 @@ export const Modals: React.FC<ModalsProps> = ({
                       value={newItemPurpose}
                       onChange={e => setNewItemPurpose(e.target.value)}
                     ></textarea>
+                  </div>
+                  <div className="form-group">
+                    <label>Order Index</label>
+                    <input
+                      type="number"
+                      className="form-control"
+                      placeholder="e.g. 1 (Leave blank for default order)"
+                      value={newItemOrderIndex}
+                      onChange={e => setNewItemOrderIndex(e.target.value)}
+                    />
                   </div>
                   <button type="submit" className="btn btn-primary" disabled={isSaving}>
                     <i className={`fa-solid ${isSaving ? 'fa-spinner fa-spin' : 'fa-cloud-arrow-up'}`}></i>{' '}

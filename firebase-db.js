@@ -606,7 +606,26 @@ class FirestoreProductStore {
       FIRESTORE_INITIAL_PRODUCTS.forEach(p => map.set(p.productCode || p.id, p));
       filtered.forEach(p => map.set(p.productCode || p.id, p));
 
-      const updatedList = Array.from(map.values());
+      const updatedList = Array.from(map.values()).sort((a, b) => {
+        const hasOrderIndexA = typeof a.orderIndex === 'number' && !isNaN(a.orderIndex);
+        const hasOrderIndexB = typeof b.orderIndex === 'number' && !isNaN(b.orderIndex);
+
+        const valA = hasOrderIndexA
+          ? a.orderIndex
+          : (typeof a.order === 'number' && a.order > 0 ? a.order :
+             typeof a.productNumber === 'number' && a.productNumber > 0 ? a.productNumber :
+             parseInt((a.productCode || '').replace(/\D/g, ''), 10) || 0);
+
+        const valB = hasOrderIndexB
+          ? b.orderIndex
+          : (typeof b.order === 'number' && b.order > 0 ? b.order :
+             typeof b.productNumber === 'number' && b.productNumber > 0 ? b.productNumber :
+             parseInt((b.productCode || '').replace(/\D/g, ''), 10) || 0);
+
+        if (valA !== valB) return valA - valB;
+        if (hasOrderIndexA !== hasOrderIndexB) return hasOrderIndexA ? -1 : 1;
+        return (a.name || '').localeCompare(b.name || '');
+      });
       localStorage.setItem(this.productsKey, JSON.stringify(updatedList));
       return updatedList;
     } catch (e) {
@@ -641,7 +660,8 @@ class FirestoreProductStore {
       modelCode: newProduct.modelCode || autoCode,
       targetLevel: newProduct.targetLevel || 'Secondary School Mathematics',
       features: newProduct.features || ['Solid Wood Construction', 'Curriculum Aligned'],
-      learningPurpose: newProduct.learningPurpose || 'Helps students understand mathematical concepts visually.'
+      learningPurpose: newProduct.learningPurpose || 'Helps students understand mathematical concepts visually.',
+      orderIndex: newProduct.orderIndex !== undefined && newProduct.orderIndex !== null ? Number(newProduct.orderIndex) : undefined
     };
 
     products.push(itemToSave);
