@@ -3,7 +3,15 @@ import './globals.css';
 
 export const dynamic = 'force-dynamic';
 
+const baseUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '') ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '') ||
+  'https://sj-maths-institution.vercel.app'
+).replace(/\/$/, '');
+
 export const metadata: Metadata = {
+  metadataBase: new URL(baseUrl),
   title: 'SJ Science & Maths Institution | Tuition Classes & Educational Teaching Aids Store',
   description: 'SJ Science & Maths Institution - Premier Mathematics & Science Tuition Center and Manufacturer of LED Function Graph Boards, Wooden Geometry Kits & Educational Aids. Contact: 078 9095038.',
   icons: {
